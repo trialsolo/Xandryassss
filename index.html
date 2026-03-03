@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Xandria's Websiteeeeee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  background: linear-gradient(to bottom, #cceeff, #99ddff);
+  overflow-x: hidden;
+}
+
+/* SIDE DECOR BARS */
+.side-left, .side-right {
+  position: fixed;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  background: linear-gradient(to bottom, #66ccff, #3399ff);
+  z-index: -1;
+}
+
+.side-left { left: 0; border-right: 5px dotted white; }
+.side-right { right: 0; border-left: 5px dotted white; }
+
+/* Floating decorations */
+.side-decor {
+  position: fixed;
+  font-size: 22px;
+  animation: floatSide 6s infinite alternate;
+}
+
+@keyframes floatSide {
+  from { transform: translateY(0px); }
+  to { transform: translateY(20px); }
+}
+
+header {
+  background: #3399ff;
+  padding: 25px;
+  color: white;
+  font-size: 30px;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+nav {
+  background: white;
+  padding: 12px;
+}
+
+nav a {
+  text-decoration: none;
+  margin: 15px;
+  color: #3399ff;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ff66cc;
+  font-size: 18px;
+}
+
+.section {
+  padding: 50px 150px;
+}
+
+.card {
+  background: white;
+  margin: 20px auto;
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: 0.4s;
+  max-width: 900px;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+button {
+  background: linear-gradient(to right, #3399ff, #66ccff);
+  border: none;
+  padding: 12px 25px;
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(to right, #ff66cc, #ff99dd);
+}
+
+img {
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: 0.4s;
+  margin: 5px;
+}
+
+img:hover {
+  transform: scale(1.08);
+}
+
+.pic-message {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #3399ff;
+  background: #e6f7ff;
+  padding: 10px;
+  border-radius: 15px;
+}
+
+/* Row gallery for last part */
+.row-gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.row-gallery img {
+  flex-shrink: 0;
+  width: 200px;
+  height: auto;
+}
+
+footer {
+  background: #3399ff;
+  color: white;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="side-left"></div>
+<div class="side-right"></div>
+
+<div class="side-decor" style="left:40px; top:20%;">💙</div>
+<div class="side-decor" style="left:60px; top:60%;">✨</div>
+<div class="side-decor" style="right:40px; top:30%;">🫶</div>
+<div class="side-decor" style="right:60px; top:70%;">💫</div>
+
+<header>My websiteeee</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About Me</a>
+  <a href="#">Hobbies</a>
+  <a href="#">Contact</a>
+</nav>
+
+<div class="section">
+
+  <!-- ABOUT ME -->
+  <h2>About Meeeee</h2>
+  <div class="card">
+    <p><strong>My name is Xandria Victoria Gabrielle L. Tan.</strong></p>
+    <p>I am 15 years old.</p>
+    <p>Born on August 15, 2010 💙</p>
+  </div>
+
+  <!-- HOBBIES -->
+  <h2>My Hobbies 💙✨</h2>
+  <div class="card">
+    <p>Sports: badminton, table tennis, basketball 🏸🏓🏀</p>
+    <p>Crafts: crochet, knitting, handmade creations 🧶✨</p>
+  </div>
+
+  <!-- FAVORITE SONG -->
+  <div class="card">
+    <h3>My Favorite Song 🎵</h3>
+    <p><strong>Photograph</strong> by Ed Sheeran</p>
+    <p>Listen on <a href="https://open.spotify.com/track/3YlQDuQJQ7xz7n5x4ef0x2" target="_blank">Spotify</a></p>
+  </div>
+
+  <!-- PROM EXPERIENCE BUTTON -->
+  <div class="card">
+    <h3>Click to see my prom experienceee 🫶</h3>
+    <button onclick="changeText()">Click Hereeee</button>
+  </div>
+
+  <!-- PROM MESSAGE -->
+  <div class="card hidden" id="promMessageBox">
+    <h3>My Prommmmmmmmmmm</h3>
+    <p id="promText"></p>
+  </div>
+
+  <!-- ORIGINAL PROM BOXES -->
+  <div class="card hidden" id="pic1">
+    <h3>Prom Memory 1 📸</h3>
+    <img src="JSPRM2_-717.jpg" width="250">
+    <p class="pic-message">We were all smiling so big here 💙</p>
+  </div>
+
+  <div class="card hidden" id="pic2">
+    <h3>Prom Memory 2 📸</h3>
+    <img src="JSPROM1_-130.jpg" width="250">
+    <p class="pic-message">This was before dancing started ✨</p>
+  </div>
+
+  <div class="card hidden" id="pic3">
+    <h3>Prom Memory 3 📸</h3>
+    <img src="JSPROM1_-238.jpg" width="250">
+    <p class="pic-message">The lights were so pretty here 💫</p>
+  </div>
+
+  <div class="card hidden" id="pic4">
+    <h3>Prom Memory 4 📸</h3>
+    <img src="JSPROM1_-652.jpg" width="250">
+    <p class="pic-message">One of my favorite moments 🫶</p>
+  </div>
+
+  <div class="card hidden" id="pic5">
+    <h3>Prom Memory 5 📸</h3>
+    <img src="JSPRM2_-356.jpg" width="250">
+    <p class="pic-message">Another unforgettable prom moment 💙✨</p>
+  </div>
+
+  <!-- BIG PROM ROW GALLERY -->
+  <div class="card hidden" id="bigPromBox">
+    <h3>More Prom Memories 💙✨</h3>
+    <div class="row-gallery">
+      <img src="JSPRM2_-753.jpg">
+      <img src="JSPRM2_-765.jpg">
+      <img src="JSPROM1_-964.jpg">
+      <img src="JSPRM2_-758.jpg">
+      <img src="JSPRM2_-762.jpg">
+      <img src="JSPRM2_-765.jpg">
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <h3>Contact Me 📬</h3>
+    <p>Email: <a href="mailto:gabreeyeltan@gmail.com">gabreeyeltan@gmail.com</a></p>
+    <p>Phone: <a href="tel:+639942667985">0994 266 7985</a></p>
+  </div>
+
+</div>
+
+<footer>
+  Made by Xandria | 2026
+</footer>
+
+<script>
+function changeText() {
+  document.getElementById("promText").innerHTML =
+    "One of the best moments of my lifee. We had lots of funn, we ate, we danced, we met new people, we bonded. What a wonderful experienceee 💙✨";
+
+  document.getElementById("promMessageBox").classList.remove("hidden");
+  document.getElementById("pic1").classList.remove("hidden");
+  document.getElementById("pic2").classList.remove("hidden");
+  document.getElementById("pic3").classList.remove("hidden");
+  document.getElementById("pic4").classList.remove("hidden");
+  document.getElementById("pic5").classList.remove("hidden");
+  document.getElementById("bigPromBox").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
